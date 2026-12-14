@@ -2,7 +2,8 @@ FROM alpine:3.24
 LABEL image.authors="Victor Fernandez III, @cyberphor"
 WORKDIR /home/database/
 COPY entrypoint.sh entrypoint.sh
-RUN apk add --no-cache postgresql18=18.6-r0 postgresql18-contrib=18.6-r0 libpq-dev=18.6-r0 &&\
+RUN apk upgrade --no-cache libcrypto3 libssl3 &&\
+    apk add --no-cache postgresql18=18.7-r0 postgresql18-contrib=18.7-r0 libpq-dev=18.7-r0 &&\
     chmod 755 /home/database/entrypoint.sh &&\
     mkdir /var/lib/postgresql/data &&\
     mkdir /run/postgresql &&\

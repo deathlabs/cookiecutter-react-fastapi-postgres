@@ -5,7 +5,7 @@ WORKDIR /home/backend/
 COPY entrypoint.sh entrypoint.sh
 COPY {{ cookiecutter.project_slug }}/ {{ cookiecutter.project_slug }}/
 ENV UV_PYTHON_INSTALL_DIR=/home/backend/.uv-python
-RUN apk add --no-cache python3=3.14.10-r1 uv=0.11.19-r1 && \
+RUN apk add --no-cache python3=3.14.11-r0 uv=0.11.19-r2 && \
     apk upgrade --no-cache libcrypto3 libssl3 zlib &&\
     uv sync --directory {{ cookiecutter.project_slug }} --frozen --python /usr/bin/python3 && \
     (uv run --directory {{ cookiecutter.project_slug }} python -m pip uninstall pip -y || true) &&\
